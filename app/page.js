@@ -22,6 +22,20 @@ const shows = [
     flyer: "/shows/2026-11-07-parlour.jpg",
     tickets: "", // optional: ticket link
   },
+  {
+    date: "2026-12-05",
+    startTime: "20:00",
+    endTime: "23:30",
+    time: "Party 8:00 PM sharp · Music 9:30 PM",
+    venue: "Rob L.'s Birthday Celebration",
+    billing: "Modes & Moods: a late-night journey through instrumental guitar",
+    description: "Jeff Beck-inspired instrumental jazz fusion rock. Each song explores a different musical mode, creating its own distinctive mood, from sweet and soulful to dreamy, exotic and dramatic.",
+    address: "Palmhurst Drive",
+    city: "Las Vegas, NV",
+    flyer: "/shows/2026-12-05-modes-and-moods.jpg",
+    tickets: "",
+    private: true, // invitation only: no map link or directions button
+  },
 ];
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -270,18 +284,28 @@ export default function Home() {
                         <dd style={dd}>{show.time}</dd>
                         <dt style={dt}>Where</dt>
                         <dd style={dd}>
-                          <a href={showMapsUrl(show)} target="_blank" rel="noopener noreferrer" style={{ color: "rgba(255,255,255,0.85)", textDecoration: "none", borderBottom: "1px solid rgba(245,158,11,0.5)" }}>
-                            {show.address}<br />{show.city}
-                          </a>
+                          {show.private ? (
+                            <>{show.address}<br />{show.city}</>
+                          ) : (
+                            <a href={showMapsUrl(show)} target="_blank" rel="noopener noreferrer" style={{ color: "rgba(255,255,255,0.85)", textDecoration: "none", borderBottom: "1px solid rgba(245,158,11,0.5)" }}>
+                              {show.address}<br />{show.city}
+                            </a>
+                          )}
                         </dd>
+                        {show.private && (
+                          <>
+                            <dt style={dt}>Entry</dt>
+                            <dd style={dd}>Private party · By invitation only</dd>
+                          </>
+                        )}
                       </dl>
                       <div className="show-buttons">
                         {show.tickets ? (
                           <a href={show.tickets} target="_blank" rel="noopener noreferrer" className="show-btn-primary">Get Tickets</a>
-                        ) : (
+                        ) : show.private ? null : (
                           <a href={showMapsUrl(show)} target="_blank" rel="noopener noreferrer" className="show-btn-primary">Get Directions</a>
                         )}
-                        <a href={showCalendarUrl(show)} target="_blank" rel="noopener noreferrer" className="show-btn-secondary">Add to Calendar</a>
+                        <a href={showCalendarUrl(show)} target="_blank" rel="noopener noreferrer" className={show.private && !show.tickets ? "show-btn-primary" : "show-btn-secondary"}>Add to Calendar</a>
                       </div>
                     </div>
                   </article>
