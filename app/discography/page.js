@@ -7,6 +7,14 @@ export default function Discography() {
   const font = "var(--font-inter), sans-serif";
 
   const albums = [
+    {
+      year: "2026",
+      title: "Digital God",
+      artist: "Byron Nemeth",
+      cover: "/digital-god.jpg",
+      spotify: "https://open.spotify.com/album/4FbCnrlxWeBax05kVJGoue",
+      desc: "Continuing the cinematic direction launched with Season's Of May, Digital God is an original instrumental rock single paired with a three-act cinematic film. Progressive guitar meets a dark, high-concept visual narrative told in three movements, as Byron's melodic lead work drives the story from first note to last. The single was released 07.15.26, followed by the official music video on YouTube on 07.26.26. Digital God is now streaming on Spotify, Apple Music, Amazon Music, and all major platforms.",
+    },
    {
       year: "2026",
       title: "Season's Of May — Symphonic Reimagined",
