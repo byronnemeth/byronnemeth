@@ -240,6 +240,7 @@ export default function Home() {
           <div className="home-hero-buttons">
             <a href="#music" className="home-hero-btn-primary">Watch &amp; Listen</a>
             <a href="#contact" className="home-hero-btn-secondary">Book a Lesson</a>
+          <a href="https://www.amazon.com/gp/product/B0HPDWZ9HX" target="_blank" rel="noopener noreferrer" className="home-hero-btn-secondary">Get Volume Four</a>
           </div>
         </div>
       </section>
