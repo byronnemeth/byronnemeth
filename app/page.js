@@ -23,7 +23,7 @@ const shows = [
     tickets: "", // optional: ticket link
   },
   {
-    date: "2026-12-05",
+    date: "2026-12-11",
     startTime: "20:00",
     endTime: "23:30",
     time: "Party 8:00 PM sharp · Music 9:30 PM",
@@ -32,7 +32,7 @@ const shows = [
     description: "Jeff Beck-inspired instrumental jazz fusion rock. Each song explores a different musical mode, creating its own distinctive mood, from sweet and soulful to dreamy, exotic and dramatic.",
     address: "Palmhurst Drive",
     city: "Las Vegas, NV",
-    flyer: "/shows/2026-12-05-modes-and-moods.jpg",
+    flyer: "/shows/2026-12-11-modes-and-moods.jpg",
     tickets: "",
     private: true, // invitation only: no map link or directions button
   },
