@@ -1,3 +1,5 @@
+"use client";
+
 export default function Footer() {
   const font = "var(--font-inter), sans-serif";
 
