@@ -81,6 +81,11 @@ export default function Home() {
   const [formStatus, setFormStatus] = useState("idle");
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
 
+  const startLessonInquiry = () => {
+    if (formStatus === "success") setFormStatus("idle");
+    setFormData((current) => ({ ...current, subject: "Guitar Lessons" }));
+  };
+
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
@@ -239,7 +244,7 @@ export default function Home() {
           </div>
           <div className="home-hero-buttons">
             <a href="#music" className="home-hero-btn-primary">Watch &amp; Listen</a>
-            <a href="#contact" className="home-hero-btn-secondary">Book a Lesson</a>
+            <a href="#contact" onClick={startLessonInquiry} className="home-hero-btn-secondary">Book a Lesson</a>
           <a href="https://www.amazon.com/gp/product/B0HPDWZ9HX" target="_blank" rel="noopener noreferrer" className="home-hero-btn-secondary">Get Volume Four</a>
           </div>
         </div>
@@ -350,6 +355,7 @@ export default function Home() {
             <p className="mob-body-text" style={{ fontSize: "17px", lineHeight: 1.8, color: "rgba(255,255,255,0.82)" }}>
               Whether you’re a guitarist, musician, or simply a fan of instrumental music, I hope you enjoy this look inside the live performance experience. 🎶⚡🎸
             </p>
+            <a href="/booking" style={{ color: "#f59e0b", fontWeight: 600, textUnderlineOffset: "4px" }}>Explore live booking</a>
           </div>
 
           {/* Vertical video — right */}
@@ -590,8 +596,9 @@ export default function Home() {
             {/* RIGHT — text + boxes */}
             <div className="lessons-right">
               <h2 style={sectionHeading}>Learn from<br />a <strong style={{ fontWeight: 700 }}>pro</strong></h2>
-              <p className="mob-body-text" style={{ ...bodyText, marginBottom: "40px" }}>In-home guitar lessons across Las Vegas. Whether you are picking up the guitar for the first time or refining your craft at an advanced level — I meet you exactly where you are.</p>
-              <a href="#contact" style={{ display: "inline-block", backgroundColor: "#d97706", color: "#000", fontSize: "14px", fontWeight: 600, letterSpacing: "0.2em", textTransform: "uppercase", padding: "20px 56px", textDecoration: "none", fontFamily: font, alignSelf: "flex-start" }}>Book Your First Lesson</a>
+              <p className="mob-body-text" style={{ ...bodyText, marginBottom: "16px" }}>I come to you for private guitar lessons in the Las Vegas area, from your first chords to advanced technique and improvisation.</p>
+              <p style={{ ...bodyText, fontSize: "17px", margin: "0 0 24px" }}><strong>What to expect:</strong> We’ll talk about your goals, play through something at your level, and choose a few things to practice between lessons. When you inquire, share your neighborhood, playing level, and a couple of times that work for you.</p>
+              <a href="#contact" onClick={startLessonInquiry} style={{ display: "inline-block", backgroundColor: "#d97706", color: "#000", fontSize: "14px", fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", padding: "17px clamp(20px, 5vw, 42px)", textDecoration: "none", fontFamily: font, alignSelf: "flex-start" }}>Book Your First Lesson</a>
               <div className="lessons-boxes">
                 {[
                   { level: "Beginner", desc: "Foundations, technique, and building great habits from day one" },
@@ -687,6 +694,7 @@ export default function Home() {
           </div>
           <h2 style={{ ...sectionHeading, marginBottom: "20px" }}>Let us <strong style={{ fontWeight: 700 }}>connect</strong></h2>
           <p style={{ color: "rgba(255,255,255,0.7)", fontWeight: 300, marginBottom: "16px", fontSize: "20px", fontFamily: font }}>Lessons &nbsp;·&nbsp; Touring &nbsp;·&nbsp; AI Services &nbsp;·&nbsp; Collaborations</p>
+          <p style={{ margin: "0 0 22px" }}><a href="/booking" style={{ color: "#f59e0b", textUnderlineOffset: "4px" }}>Live booking &amp; press kit</a></p>
           <div className="home-contact-links">
             <a href="mailto:byron@byronnemeth.com" style={{ fontSize: "17px", color: "rgba(255,255,255,0.75)", textDecoration: "none", fontFamily: font, fontWeight: 300 }}>byron@byronnemeth.com</a>
             <a href="tel:4802095309" style={{ fontSize: "17px", color: "rgba(255,255,255,0.75)", textDecoration: "none", fontFamily: font, fontWeight: 300 }}>480.209.5309</a>
@@ -703,14 +711,14 @@ export default function Home() {
             <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
               <input type="text" name="name" placeholder="Your Name" required value={formData.name} onChange={handleChange} style={inputStyle} />
               <input type="email" name="email" placeholder="Your Email" required value={formData.email} onChange={handleChange} style={inputStyle} />
-              <select name="subject" required value={formData.subject} onChange={handleChange} style={{ ...inputStyle, backgroundColor: "#080808", color: formData.subject ? "#fff" : "rgba(255,255,255,0.35)" }}>
+              <select name="subject" aria-label="Inquiry topic" required value={formData.subject} onChange={handleChange} style={{ ...inputStyle, backgroundColor: "#080808", color: formData.subject ? "#fff" : "rgba(255,255,255,0.35)" }}>
                 <option value="">What can I help you with?</option>
                 <option value="Guitar Lessons">Guitar Lessons</option>
                 <option value="Touring / Hired Gun">Touring / Hired Gun</option>
                 <option value="AI Services">AI Services</option>
                 <option value="Other">Other</option>
               </select>
-              <textarea name="message" rows={6} placeholder="Your Message" required value={formData.message} onChange={handleChange} style={{ ...inputStyle, resize: "none" }} />
+              <textarea name="message" rows={6} aria-label="Your message" placeholder={formData.subject === "Guitar Lessons" ? "Your neighborhood, playing level, and preferred days or times" : "Your Message"} required value={formData.message} onChange={handleChange} style={{ ...inputStyle, resize: "none" }} />
               {formStatus === "error" && (
                 <p style={{ color: "#f87171", fontSize: "14px", fontFamily: font, textAlign: "center" }}>Something went wrong — please try again or email byron@byronnemeth.com directly.</p>
               )}
