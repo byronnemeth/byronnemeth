@@ -65,17 +65,28 @@ function showCalendarUrl(show) {
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
-// Today's date in the visitor's browser (null while the page is pre-rendered on the server).
-const noSubscribe = () => () => {};
-function localToday() {
-  const n = new Date();
-  return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+// Show dates follow the venue's Las Vegas calendar, not the visitor's timezone.
+// Without a live date (static HTML), don't render potentially expired cards.
+const lasVegasDate = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit",
+});
+function showToday() {
+  const parts = Object.fromEntries(lasVegasDate.formatToParts(new Date()).map(({ type, value }) => [type, value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+function subscribeToShowDate(onChange) {
+  const timer = window.setInterval(onChange, 15_000);
+  window.addEventListener("focus", onChange);
+  return () => {
+    window.clearInterval(timer);
+    window.removeEventListener("focus", onChange);
+  };
 }
 
 export default function Home() {
-  const today = useSyncExternalStore(noSubscribe, localToday, () => null);
+  const today = useSyncExternalStore(subscribeToShowDate, showToday, () => null);
   const upcomingShows = shows
-    .filter((s) => !today || s.date >= today)
+    .filter((s) => today !== null && s.date >= today)
     .sort((a, b) => a.date.localeCompare(b.date));
 
   const [formStatus, setFormStatus] = useState("idle");
@@ -259,7 +270,9 @@ export default function Home() {
           </div>
           <h2 style={{ ...sectionHeading, marginBottom: "64px" }}>Next <strong style={{ fontWeight: 700 }}>shows</strong></h2>
 
-          {upcomingShows.length === 0 ? (
+          {today === null ? (
+            <p className="mob-body-text" style={bodyText}>Check back here for live dates.</p>
+          ) : upcomingShows.length === 0 ? (
             <p className="mob-body-text" style={bodyText}>
               New dates are coming soon. Follow along on{" "}
               <a href="https://www.instagram.com/byronnemeth/" target="_blank" rel="noopener noreferrer" style={{ color: "#f59e0b", textDecoration: "none" }}>Instagram</a>{" "}
