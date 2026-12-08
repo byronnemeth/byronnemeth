@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import { useState, useSyncExternalStore } from "react";
@@ -81,6 +82,23 @@ function subscribeToShowDate(onChange) {
     window.clearInterval(timer);
     window.removeEventListener("focus", onChange);
   };
+}
+
+function VideoPreview({ id, title }) {
+  const [playing, setPlaying] = useState(false);
+  const fill = { position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 };
+  if (playing) {
+    return <iframe title={title} src={"https://www.youtube.com/embed/" + id + "?autoplay=1"} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen style={fill} />;
+  }
+  return (
+    <>
+      <button type="button" className="video-preview" aria-label={"Play " + title} onClick={() => setPlaying(true)} style={fill}>
+        <img src={"https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"} alt="" loading="lazy" decoding="async" />
+        <span aria-hidden="true">▶</span>
+      </button>
+      <noscript><a className="video-preview" href={"https://www.youtube.com/watch?v=" + id} style={fill}>Watch {title} on YouTube</a></noscript>
+    </>
+  );
 }
 
 export default function Home() {
@@ -177,6 +195,12 @@ export default function Home() {
         .book-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; margin-bottom: 48px; }
 
         /* SHOWS — flyer left, details right */
+        .video-preview { display: grid; place-items: center; isolation: isolate; padding: 0; cursor: pointer; background: #15100d; color: white; }
+        .video-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+        .video-preview span { display: grid; place-items: center; width: 60px; height: 44px; border-radius: 10px; background: #b91c1c; color: #fff; font-size: 23px; box-shadow: 0 3px 14px #0008; }
+        .video-preview:hover span { background: #dc2626; }
+        .video-preview:focus-visible { outline: 3px solid #fbbf24; outline-offset: -5px; }
+        .contact-field { display: grid; gap: 8px; color: rgba(255,255,255,0.85); font: 500 14px var(--font-inter), sans-serif; text-align: left; }
         .shows-section { padding-top: 120px; padding-bottom: 100px; }
         .shows-list { display: flex; flex-direction: column; gap: 72px; }
         .show-card { display: grid; grid-template-columns: 380px 1fr; gap: 64px; align-items: center; }
@@ -239,7 +263,7 @@ export default function Home() {
       {/* HERO */}
       <section style={{ position: "relative", minHeight: "100vh", display: "flex", alignItems: "flex-end", justifyContent: "center", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
-          <img src="/hero3.jpg" alt="Byron Nemeth with his white Flying V" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 18%" }} />
+          <Image src="/hero3.jpg" alt="Byron Nemeth with his white Flying V" fill preload sizes="100vw" style={{ objectFit: "cover", objectPosition: "center 18%" }} />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, #080808 0%, rgba(8,8,8,0.5) 50%, rgba(0,0,0,0.2) 100%)" }} />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(8,8,8,0.4), transparent 40%, transparent 60%, rgba(8,8,8,0.4))" }} />
         </div>
@@ -376,20 +400,14 @@ export default function Home() {
             <div style={{
               width: "100%",
               maxWidth: "340px",
+              position: "relative",
               aspectRatio: "9 / 16",
               borderRadius: "12px",
               overflow: "hidden",
               border: "1px solid rgba(217,119,6,0.35)",
               boxShadow: "0 0 40px rgba(80,10,10,0.6)",
             }}>
-              <iframe
-                src="https://www.youtube.com/embed/jE6rGBf0x-U"
-                title="Byron Nemeth — Live Concert Footage"
-                style={{ width: "100%", height: "100%", border: 0 }}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                loading="lazy"
-              />
+              <VideoPreview id="jE6rGBf0x-U" title="Byron Nemeth — Live Concert Footage" />
             </div>
           </div>
 
@@ -454,20 +472,7 @@ export default function Home() {
       border: "1px solid rgba(255,255,255,0.08)",
       boxShadow: "0 30px 80px rgba(0,0,0,0.5)",
     }}>
-      <iframe
-        src="https://www.youtube.com/embed/DmvDNDq9ICg"
-        title="Digital God — Byron Nemeth (Official Music Video) | A Three-Act Cinematic Rock Film"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowFullScreen
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width: "100%",
-          height: "100%",
-          border: "none",
-        }}
-      />
+      <VideoPreview id="DmvDNDq9ICg" title="Digital God — Byron Nemeth (Official Music Video) | A Three-Act Cinematic Rock Film" />
     </div>
 
   </div>
@@ -541,20 +546,7 @@ export default function Home() {
       border: "1px solid rgba(255,255,255,0.08)",
       boxShadow: "0 30px 80px rgba(0,0,0,0.5)",
     }}>
-      <iframe
-        src="https://www.youtube.com/embed/_9uWuUlTKso"
-        title="Byron Nemeth — Season's Of May (Symphonic Reimagined)"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowFullScreen
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width: "100%",
-          height: "100%",
-          border: "none",
-        }}
-      />
+      <VideoPreview id="_9uWuUlTKso" title="Byron Nemeth — Season's Of May (Symphonic Reimagined)" />
     </div>
 
   </div>
@@ -577,7 +569,7 @@ export default function Home() {
             {videos.map((video) => (
               <div key={video.id}>
                 <div style={{ position: "relative", paddingTop: "56.25%", overflow: "hidden", backgroundColor: "rgba(255,255,255,0.04)" }}>
-                  <iframe src={`https://www.youtube.com/embed/${video.id}`} title={video.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: "none" }} />
+                  <VideoPreview id={video.id} title={video.title} />
                 </div>
                 <p style={{ marginTop: "12px", fontSize: "11px", letterSpacing: "0.3em", textTransform: "uppercase", color: "rgba(255,255,255,0.5)", fontFamily: font, fontWeight: 400 }}>{video.title}</p>
               </div>
@@ -722,8 +714,14 @@ export default function Home() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-              <input type="text" name="name" placeholder="Your Name" required value={formData.name} onChange={handleChange} style={inputStyle} />
-              <input type="email" name="email" placeholder="Your Email" required value={formData.email} onChange={handleChange} style={inputStyle} />
+              <label className="contact-field">
+                <span>Name</span>
+                <input type="text" name="name" autoComplete="name" required value={formData.name} onChange={handleChange} style={inputStyle} />
+              </label>
+              <label className="contact-field">
+                <span>Email</span>
+                <input type="email" name="email" autoComplete="email" required value={formData.email} onChange={handleChange} style={inputStyle} />
+              </label>
               <select name="subject" aria-label="Inquiry topic" required value={formData.subject} onChange={handleChange} style={{ ...inputStyle, backgroundColor: "#080808", color: formData.subject ? "#fff" : "rgba(255,255,255,0.35)" }}>
                 <option value="">What can I help you with?</option>
                 <option value="Guitar Lessons">Guitar Lessons</option>
