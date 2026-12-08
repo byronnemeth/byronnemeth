@@ -18,6 +18,8 @@ export default function Bio() {
     { label: "BraveWords — You Know It's True Artwork Revealed", url: "https://bravewords.com/news/byron-nemeth-you-know-its-true-artwork-revealed" },
     { label: "BraveWords — New Single Announced", url: "https://bravewords.com/news/byron-nemeth-to-record-new-single-video-you-know-its-true" },
     { label: "BraveWords — Engines Of Thunder Release", url: "https://bravewords.com/news/byron-nemeth-releases-engines-of-thunder-performance-video" },
+    { label: "Hollywood Press Corps — When Music Directs the Lens: Byron Nemeth Unveils Instrumental DIGITAL GOD – Las Vegas, NV", url: "https://hollywoodpresscorps.com/when-music-directs-the-lens-byron-nemeth-unveils-instrumental-digital-god-las-vegas-nv/" },
+    { label: "Hollywood Press Corps — Byron Nemeth Announces “Season’s Of May – Symphonic Reimagined”", url: "https://hollywoodpresscorps.com/byron-nemeth-announces-seasons-of-may-symphonic-reimagined/" },
   ];
 
   return (
