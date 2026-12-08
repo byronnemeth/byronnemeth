@@ -10,6 +10,8 @@ export default function Bio() {
   const link = { color: "#f59e0b", textDecoration: "none", fontWeight: 400 };
 
   const pressLinks = [
+    { label: "Hollywood Press Corps — When Music Directs the Lens: Byron Nemeth Unveils Instrumental DIGITAL GOD – Las Vegas, NV", url: "https://hollywoodpresscorps.com/when-music-directs-the-lens-byron-nemeth-unveils-instrumental-digital-god-las-vegas-nv/" },
+    { label: "Hollywood Press Corps — Byron Nemeth Announces “Season’s Of May – Symphonic Reimagined”", url: "https://hollywoodpresscorps.com/byron-nemeth-announces-seasons-of-may-symphonic-reimagined/" },
     { label: "Hollywood Press Corps — An Interview with Musical Visionary Byron Nemeth", url: "https://hollywoodpresscorps.com/an-interview-with-musical-visionary-byron-nemeth/" },
     { label: "BackStage360 — Interviews from the NAMM Show 2026", url: "https://backstage360.com/interviews-from-the-namm-show-2026-vol-iii/" },
     { label: "Music Connection — Business Side of Music Podcast", url: "https://www.musicconnection.com/byron-nemeth-on-business-side-of-music-podcast/" },
@@ -18,8 +20,6 @@ export default function Bio() {
     { label: "BraveWords — You Know It's True Artwork Revealed", url: "https://bravewords.com/news/byron-nemeth-you-know-its-true-artwork-revealed" },
     { label: "BraveWords — New Single Announced", url: "https://bravewords.com/news/byron-nemeth-to-record-new-single-video-you-know-its-true" },
     { label: "BraveWords — Engines Of Thunder Release", url: "https://bravewords.com/news/byron-nemeth-releases-engines-of-thunder-performance-video" },
-    { label: "Hollywood Press Corps — When Music Directs the Lens: Byron Nemeth Unveils Instrumental DIGITAL GOD – Las Vegas, NV", url: "https://hollywoodpresscorps.com/when-music-directs-the-lens-byron-nemeth-unveils-instrumental-digital-god-las-vegas-nv/" },
-    { label: "Hollywood Press Corps — Byron Nemeth Announces “Season’s Of May – Symphonic Reimagined”", url: "https://hollywoodpresscorps.com/byron-nemeth-announces-seasons-of-may-symphonic-reimagined/" },
   ];
 
   return (
