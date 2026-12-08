@@ -4,6 +4,16 @@ import Footer from "../components/Footer";
 export const metadata = {
   title: "Live Booking & Press Kit | Byron Nemeth",
   description: "Book Las Vegas guitarist Byron Nemeth for instrumental jazz fusion or guitar-driven hard rock. Watch live footage and download an artist photo.",
+  alternates: { canonical: "/booking" },
+  openGraph: {
+    title: "Live Booking & Press Kit | Byron Nemeth",
+    description: "Book Las Vegas guitarist Byron Nemeth for instrumental jazz fusion or guitar-driven hard rock. Watch live footage and download an artist photo.",
+    url: "/booking",
+    siteName: "Byron Nemeth",
+    type: "website",
+    images: [{ url: "/Biography5.jpg", width: 1787, height: 675, alt: "Byron Nemeth with a white guitar in front of a colorful mural" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function BookingPage() {
