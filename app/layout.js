@@ -9,8 +9,19 @@ const inter = Inter({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://www.byronnemeth.com"),
   title: "Byron Nemeth — Guitarist · Author · AI Entrepreneur",
-  description: "World-class guitar artistry meets cutting-edge AI innovation. Based in Las Vegas, Nevada.",
+  description: "Music, live booking, in-home guitar lessons in Las Vegas, The Zen of Guitar books and web development from Byron Nemeth.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Byron Nemeth — Guitarist · Author · AI Entrepreneur",
+    description: "Music, live booking, in-home guitar lessons in Las Vegas, The Zen of Guitar books and web development from Byron Nemeth.",
+    url: "/",
+    siteName: "Byron Nemeth",
+    type: "website",
+    images: [{ url: "/Biography5.jpg", width: 1787, height: 675, alt: "Byron Nemeth with a white guitar in front of a colorful mural" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }) {
