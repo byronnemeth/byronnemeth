@@ -11,6 +11,7 @@ const navLinks = [
   { label: "Lessons", href: "/#lessons" },
   { label: "The Zen Of Guitar", href: "/#book" },
   { label: "Merch", href: "https://byron-nemeth.printify.me/", external: true },
+  { label: "Grokipedia", href: "https://grokipedia.com/page/Byron_Nemeth", external: true },
   { label: "Tech", href: "/tech" },
   { label: "Contact", href: "/#contact" },
 ];
@@ -85,7 +86,7 @@ export default function Nav({ activePage }) {
                       <span style={{
                         color: "rgba(245,158,11,0.6)",
                         fontSize: "14px",
-                        padding: "0 8px",
+                        padding: "0 5px",
                         userSelect: "none",
                         flexShrink: 0,
                       }}>•</span>
@@ -95,8 +96,8 @@ export default function Nav({ activePage }) {
                       target={item.external ? "_blank" : undefined}
                       rel={item.external ? "noopener noreferrer" : undefined}
                       style={{
-                        fontSize: "13px",
-                        letterSpacing: "0.12em",
+                        fontSize: "12px",
+                        letterSpacing: "0.10em",
                         textTransform: "uppercase",
                         color: activePage === item.label ? "#f59e0b" : "rgba(255,255,255,0.72)",
                         textDecoration: "none",
@@ -160,8 +161,8 @@ export default function Nav({ activePage }) {
           <div style={{
             backgroundColor: navBg,
             borderTop: menuOpen ? `1px solid ${borderColor}` : "none",
-            maxHeight: menuOpen ? "700px" : "0",
-            overflow: "hidden",
+            maxHeight: menuOpen ? "min(700px, calc(100dvh - 76px))" : "0",
+            overflowY: menuOpen ? "auto" : "hidden",
             transition: "max-height 0.35s ease",
           }}>
             <div style={{ padding: menuOpen ? "16px 0 24px" : "0", display: "flex", flexDirection: "column" }}>
